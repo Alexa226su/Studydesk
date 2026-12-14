@@ -21,7 +21,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0f1719);--ink:light-dark(#14262b,#e9f1f2);--mut:light-dark(#5b6b70,#93a7ac);
 --line:light-dark(#dfe7e8,#24353a);--soft:light-dark(#f1f6f6,#16242a);--card:light-dark(#ffffff,#132024);
---deep:light-dark(#0e4a55,#0a2a31);--deep2:light-dark(#0b3d47,#071f25);--onDeep:#eaf6f7;--onDeepMut:#9fc7cd;
+--deep:light-dark(#0e4a55,#0a2a31);--pri:light-dark(#0e4a55,#1f6f7c);--deep2:light-dark(#0b3d47,#071f25);--onDeep:#eaf6f7;--onDeepMut:#9fc7cd;
 --acc:light-dark(#e8553b,#ff7a5c);--accInk:#fff;--acc2:light-dark(#fdebe6,#3a1a14);
 --ok:light-dark(#157a4a,#55d08f);--r:12px;--shadow:0 1px 2px rgba(10,40,48,.06),0 4px 14px rgba(10,40,48,.06)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -35,7 +35,7 @@ h3{font-size:18px;font-weight:700}
 a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;border-radius:10px;font-weight:600;transition:background .15s,border-color .15s}
 button:hover:not(:disabled),.btn:hover{border-color:var(--ink)}
-button.pri,.btn.pri{background:light-dark(#0e4a55,#1f6f7c);border-color:light-dark(#0e4a55,#1f6f7c);color:#fff}
+button.pri,.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
 button.pri:hover:not(:disabled){background:var(--deep2)}
 button.acc{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
 button.ghost{background:transparent}
@@ -78,7 +78,7 @@ main{padding:0 0 48px;background:var(--bg)}
 nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:10px 16px;border-bottom:1.5px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);z-index:5;scrollbar-width:thin}
 nav.tabs button{border:0;background:transparent;flex:none;font-weight:600;color:var(--mut);border-radius:999px;min-height:40px;padding:0 14px}
 nav.tabs button:hover:not(:disabled){color:var(--ink);background:var(--soft)}
-nav.tabs button.cur,nav.tabs button.cur:hover:not(:disabled){background:light-dark(#0e4a55,#1f6f7c);color:#fff}
+nav.tabs button.cur,nav.tabs button.cur:hover:not(:disabled){background:var(--pri);color:#fff}
 .md h1,.md h2{font-size:22px;margin-top:.6em}.md h3{font-size:18px}.md>:first-child{margin-top:0}
 #useBar{background:var(--soft)}
 section.view{display:none;padding:26px 24px;max-width:1120px}
@@ -153,7 +153,7 @@ small.note{display:block;color:var(--mut);font-size:13px;margin-top:6px}
 .stage{position:relative;display:inline-block;max-width:100%;touch-action:none;user-select:none;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
 .stage img{display:block;max-width:100%;max-height:70vh;pointer-events:none}
 .mask{position:absolute;background:rgba(232,85,59,.6);border:2px solid #c63d24;cursor:pointer;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:4px}
-.mask.sel{outline:3px solid #0e4a55;outline-offset:1px}
+.mask.sel{outline:3px solid var(--pri);outline-offset:1px}
 .mask.rv-hide{background:#f2c14e;border-color:#9a7414;color:#111}
 .mask.rv-on{background:#e8553b}
 .mask.rv-shown{background:transparent;border-style:dashed}
@@ -273,7 +273,7 @@ small.note{display:block;color:var(--mut);font-size:13px;margin-top:6px}
 <section class="view" id="v-help">
   <h2>How to use Study desk</h2>
   <p class="lead">A short manual. Start with "First-time setup", then follow "Your daily routine". A 4.0 comes from steady, honest practice: a little every day, recalling before rereading, and fixing mistakes fast. That's what this page is built around.</p>
-  <div class="row scroll" style="flex-wrap:nowrap;gap:6px;margin-bottom:8px"><a class="btn ghost" href="#h-setup">Setup</a><a class="btn ghost" href="#h-files">Files</a><a class="btn ghost" href="#h-daily">Daily routine</a><a class="btn ghost" href="#h-cal">Calendar</a><a class="btn ghost" href="#h-anki">Anki</a><a class="btn ghost" href="#h-addons">Anki add-ons</a><a class="btn ghost" href="#h-essay">Essays</a><a class="btn ghost" href="#h-recall">Active recall</a><a class="btn ghost" href="#h-more">Mixed quiz, maps, nerves</a><a class="btn ghost" href="#h-data">Backups</a><a class="btn ghost" href="#h-fix">Troubleshooting</a></div>
+  <div class="row scroll" style="flex-wrap:nowrap;gap:6px;margin-bottom:8px"><a class="btn ghost" href="#h-setup">Setup</a><a class="btn ghost" href="#h-files">Files</a><a class="btn ghost" href="#h-daily">Daily routine</a><a class="btn ghost" href="#h-cal">Calendar</a><a class="btn ghost" href="#h-anki">Anki</a><a class="btn ghost" href="#h-addons">Anki add-ons</a><a class="btn ghost" href="#h-essay">Essays</a><a class="btn ghost" href="#h-recall">Active recall</a><a class="btn ghost" href="#h-lect">From your lectures</a><a class="btn ghost" href="#h-more">Mixed quiz, maps, nerves</a><a class="btn ghost" href="#h-data">Backups</a><a class="btn ghost" href="#h-fix">Troubleshooting</a></div>
   <div class="box" id="h-setup"><h3>1. First-time setup (5 minutes)</h3><ol>
     <li><b>Open the file version</b> for Gemini: double-click <i>study-desk.html</i>. Use Chrome (right-click › Open With › Google Chrome). The claude.ai version works without a key and uses Claude.</li>
     <li><b>Choose your AI</b> in <b>Setup › Which AI should answer?</b> Gemini has a free tier: get a key at <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a>. Claude needs a key from <a href="https://console.anthropic.com/settings/keys">console.anthropic.com</a> and ChatGPT a key from <a href="https://platform.openai.com/api-keys">platform.openai.com/api-keys</a>. Both are billed per use, separately from a Claude Pro or ChatGPT Plus subscription, so add a small amount of credit and set a monthly limit. Paste the key, then press <b>Test connection</b>. Lecture audio and YouTube videos can only be read by Gemini, so Claude and ChatGPT users can add a free Gemini key as well for those.</li>
@@ -326,6 +326,17 @@ small.note{display:block;color:var(--mut);font-size:13px;margin-top:6px}
     <li><b>Explain it simply</b> (Feynman): 4 to 6 plain sentences. The tutor points out gaps and unexplained jargon.</li></ol>
     <p>Each question is saved in the essay bank and comes back on a schedule: 1 day if you scored under 60%, 3 days under 75%, then 7, 14 and 30 days, always before your exam. Quick recall mode (10 minutes: recall, plan, feedback) is what shows up in your daily plan.</p></div>
   <div class="box" id="h-recall"><h3>8. Active recall, step by step</h3><div id="arGuide2"></div></div>
+  <div class="box" id="h-lect"><h3>Working from your lectures</h3><ul>
+    <li><b>Slide citations.</b> Answers cite the lecture and page or slide, like [Week 3 slides, p.7]. Anything a slide marks "not tested" is left out.</li>
+    <li><b>Outside knowledge.</b> The switch above every tool: "Fill gaps, marked †" adds short outside facts when your lectures don't cover something, each marked with †. "Lectures only" sticks to your files and says "Not in your lectures" instead.</li>
+    <li><b>Prepare my week</b> (Sources): tick this week's lectures. Study desk pairs each with its transcript, finds the exam hints, writes an objective check and 10 cards, and plans: read, then objective check, then cards. "Upload a whole folder" brings in a course folder at once.</li>
+    <li><b>Exam hints</b> (button on each transcript): picks out what the lecturer said will be tested, or not tested. Every tool then gives those points extra weight.</li>
+    <li><b>Objective check</b> (button on each lecture): 2 or 3 questions per learning objective, right after you read it.</li>
+    <li><b>Exam review guide</b> (Notes › Style): terms, big picture, comparison tables, gap checks and an objectives map, lecture by lecture.</li>
+    <li><b>Professor questions</b> (Exam): paste or upload them. They stay word for word; keys that disagree with your slides are flagged, never changed.</li>
+    <li><b>Tutor modes</b> (Ask): check my explanation, quiz me, step by step, rapid review, fast first look and teach-back. "End session" lists your top 3 weak spots and can add your misses to Mistakes.</li>
+    <li><b>Anki tools</b> (Flashcards): "Check my Anki deck against a lecture" (Mac, Anki open) suggests fixes and missing cards, and changes nothing until you tick and Apply. "Filtered deck for one exam" writes the Anki search and the steps.</li>
+    <li><b>Colour themes</b>: Setup › Look.</li></ul></div>
   <div class="box" id="h-more"><h3>More research-backed tools</h3><ul>
     <li><b>Mixed quiz (interleaving).</b> Every exam now mixes topics, and <b>Exam › Mixed quiz: all my courses</b> mixes your courses too. It feels harder than doing one topic at a time, but it trains you to spot which idea a question needs, which is exactly what the real exam asks. Each answer still counts towards its own course.</li>
     <li><b>How sure are you? (1 to 3).</b> Before you check an exam, tap Guessing, Unsure or Sure on each question. Answers you were sure about but got wrong go to the top of Mistakes with a "You were sure" tag. Fixing these confident errors early helps most, because they feel right in the exam. This also trains the MCQ second-guessing problem: you learn when your first answer can be trusted.</li>
@@ -410,6 +421,14 @@ small.note{display:block;color:var(--mut);font-size:13px;margin-top:6px}
       <small class="note">Voices come from your Mac. More natural ones can be added in System Settings › Accessibility › Spoken Content › System voice › Manage voices.</small>
     </div>
     <div>
+      <h2>Look</h2>
+      <div class="box">
+        <label for="thPreset">Colour theme</label>
+        <select id="thPreset"><option value="teal">Deep teal and coral (default)</option><option value="sage">Sage and linen</option><option value="berry">Berry</option><option value="ocean">Ocean</option><option value="minimal">Minimal grey</option><option value="custom">My own colours</option></select>
+        <div class="row hidden" id="thCustom" style="margin-top:8px"><label class="row" style="margin:0;gap:6px">Main <input type="color" id="thMain" style="width:52px;padding:2px"></label><label class="row" style="margin:0;gap:6px">Accent <input type="color" id="thAcc" style="width:52px;padding:2px"></label></div>
+        <label for="thMode" style="margin-top:8px">Light or dark</label>
+        <select id="thMode"><option value="">Follow my device</option><option value="light">Always light</option><option value="dark">Always dark</option></select>
+      </div>
       <h2>Your data</h2>
       <p class="lead">Back up everything (subjects, sources, notes, cards) to a file, or move it to another browser.</p>
       <div class="row"><button id="bkExport">Back up</button><button id="bkCopy" class="ghost">Copy backup</button><label class="btn ghost" style="display:inline-flex;align-items:center;margin:0;color:var(--ink)">Restore<input id="bkImport" type="file" accept=".json,application/json" class="hidden"></label></div>
@@ -433,6 +452,20 @@ small.note{display:block;color:var(--mut);font-size:13px;margin-top:6px}
 <section class="view" id="v-ask">
   <h2>Ask about <span class="sName"></span></h2>
   <p class="lead">Answers use your sources and notes for this subject first. Ask follow-ups, or tick web search for newer facts.</p>
+  <div class="box" style="padding:12px 14px"><div class="grid2">
+    <div><label for="askMode">Tutor mode</label><select id="askMode">
+      <option value="">Normal questions</option>
+      <option value="check">Check my explanation (✅ ⚠️ ➕)</option>
+      <option value="quiz">Quiz me, one question at a time</option>
+      <option value="socratic">Step by step: you ask, I build it</option>
+      <option value="rapid">Rapid review before an exam</option>
+      <option value="first">Fast first look at a new topic</option>
+      <option value="teach">Teach-back: I teach, you're the classmate</option>
+    </select></div>
+    <div><label for="askLec">Lecture</label><select id="askLec"></select></div></div>
+    <p class="meta" id="askModeHelp" style="margin:6px 0 0"></p>
+    <div class="row" style="margin-top:8px"><button type="button" class="mini" id="askStart">Start session</button><button type="button" class="mini acc" id="askRecap">End session: my weak spots</button></div>
+  </div>
   <div id="chat" class="chatlog"></div>
   <form id="askForm">
     <textarea id="askIn" placeholder="e.g. Explain osmosis using my lecture slides, then quiz me with 3 questions"></textarea>
@@ -490,7 +523,13 @@ small.note{display:block;color:var(--mut);font-size:13px;margin-top:6px}
   <div class="row" style="margin-bottom:10px"><label for="upFolder" style="margin:0">Put new files in</label><select id="upFolder" style="width:auto"></select></div>
   <div id="drop" class="drop" tabindex="0" role="button">Drop files here or click to choose<br><small class="note">You can pick many at once</small></div>
   <input id="fileIn" type="file" multiple class="hidden" accept=".pdf,.docx,.pptx,.txt,.md,.csv,.html,.htm,.json,.srt,.vtt,.tex,image/*,audio/*">
+  <div class="row fileOnly" style="margin-top:8px"><label class="btn ghost" style="display:inline-flex;align-items:center;margin:0">Upload a whole folder<input id="dirIn" type="file" webkitdirectory multiple class="hidden"></label><small class="note" style="margin:0">For example your course folder with Lectures and Transcripts inside. Sub-folder names help sort the files.</small></div>
   <div id="upStatus" class="meta" style="margin-top:8px"></div>
+  <details class="box" id="weekBox"><summary><b>Prepare my week</b> <span class="meta">from the files you uploaded</span></summary>
+    <p class="meta" style="margin-top:6px">Pick this week's lectures. For each one, Study desk pairs the slides with a matching transcript, finds what the lecturer said will be tested, writes an objective check and 10 flashcards, then adds the work to your Planner in this order: read, objective check, cards.</p>
+    <div id="weekList"></div>
+    <div class="row" style="margin-top:10px"><button class="pri" id="weekGo">Prepare selected lectures</button><span class="meta" id="weekProg"></span></div>
+  </details>
   <details class="box gemOnly"><summary><b>Add a YouTube video</b></summary>
     <label for="ytUrl">YouTube link (public videos)</label><input id="ytUrl" placeholder="https://www.youtube.com/watch?v=…">
     <div class="row" style="margin-top:8px"><button id="ytAdd" class="pri">Add video as a source</button></div>
@@ -519,7 +558,7 @@ small.note{display:block;color:var(--mut);font-size:13px;margin-top:6px}
   <div class="box">
     <h3>Make study notes from my sources</h3>
     <div class="grid2">
-      <div><label for="nStyle">Style</label><select id="nStyle"><option value="compact">Compact recall notes (Kharma Medic-inspired)</option><option>Clear summary with headings</option><option>Cornell notes (cues, notes, summary)</option><option>Outline (bullet hierarchy)</option><option>Key terms and definitions</option><option>One-page cheat sheet</option><option>Explain like I'm new to this</option><option>A story that links all the ideas together</option><option>Story memory palace with mnemonics for lists</option></select></div>
+      <div><label for="nStyle">Style</label><select id="nStyle"><option value="guide">Exam review guide (terms, big picture, tables, objectives map)</option><option value="compact">Compact recall notes (Kharma Medic-inspired)</option><option>Clear summary with headings</option><option>Cornell notes (cues, notes, summary)</option><option>Outline (bullet hierarchy)</option><option>Key terms and definitions</option><option>One-page cheat sheet</option><option>Explain like I'm new to this</option><option>A story that links all the ideas together</option><option>Story memory palace with mnemonics for lists</option></select></div>
       <div><label for="nFocus">Focus (optional)</label><input id="nFocus" placeholder="e.g. chapter 4 only, or the causes of WW1"></div>
     </div>
     <details id="nCompactBox" style="margin-top:10px"><summary class="meta">How compact notes are written (edit the rules)</summary><textarea id="nCompactRules" style="min-height:150px;margin-top:6px"></textarea><button class="mini ghost" id="nCompactReset" style="margin-top:6px">Reset rules</button></details>
@@ -571,6 +610,20 @@ small.note{display:block;color:var(--mut);font-size:13px;margin-top:6px}
       <small class="note">In Anki: File › Import and choose the .txt. Check that the import screen shows <b>Field separator: Tab</b> and the note type Basic or Cloze. Column 1 goes to Front (or Text) and column 2 to Back (or Back Extra). Math in \( … \) and \ce{…} chemistry show up through Anki's built-in MathJax.</small>
     </div>
   </div>
+  <details class="box fileOnly" id="akCheckBox" style="margin-top:20px"><summary><b>Check my Anki deck against a lecture</b> <span class="meta">Mac, with Anki open</span></summary>
+    <p class="meta" style="margin-top:6px">Finds cards with mistakes or outdated facts, slides that have no card, and important missing cards. Nothing changes in Anki until you tick the changes you want and press Apply. Changed cards get the tag "edited", new ones "new".</p>
+    <div class="grid2"><div><label for="akDeck">Anki deck</label><div class="row" style="flex-wrap:nowrap"><select id="akDeck"><option value="">Press Load my decks</option></select><button class="ghost mini" id="akLoad" type="button">Load my decks</button></div></div>
+    <div><label for="akLec">Lecture</label><select id="akLec"></select></div></div>
+    <div class="row" style="margin-top:10px"><button class="pri" id="akCheck">Check the deck</button></div>
+    <div id="akOut"></div>
+  </details>
+  <details class="box" id="fdBox"><summary><b>Filtered deck for one exam</b> <span class="meta">study only what this exam covers</span></summary>
+    <p class="meta" style="margin-top:6px">Writes the Anki search for this exam's topics. In Anki, a filtered deck pulls those cards out of your normal decks for focused review, then returns them when you delete it.</p>
+    <label for="fdTopics">What does this exam cover?</label><textarea id="fdTopics" style="min-height:70px" placeholder="e.g. Lectures 1-8: innate immunity, complement, saliva and mucosal immunity"></textarea>
+    <label for="fdDecks" style="margin-top:6px">Which Anki decks? (optional)</label><input id="fdDecks" placeholder="e.g. Study desk::Oral Immunology, or a premade deck name">
+    <div class="row" style="margin-top:10px"><button class="pri" id="fdGo">Write the search</button></div>
+    <div id="fdOut"></div>
+  </details>
   <h3 style="margin-top:22px">All cards <span id="cardCount" class="meta"></span></h3>
   <div id="cardList" class="list"></div>
 </section>
@@ -606,6 +659,11 @@ small.note{display:block;color:var(--mut);font-size:13px;margin-top:6px}
     <div class="row" style="margin-top:12px"><button class="pri" id="eGen">Make exam</button><button class="acc" id="eMixAll">Mixed quiz: all my courses</button></div>
     <small class="note">Questions are always mixed across topics (interleaved): it feels harder than doing one topic at a time, but it trains you to recognise which idea a question needs, as in the real exam. Before you check, tap how sure you are on each question. Mistakes you were sure about go to the top of your Mistakes list.</small>
   </div>
+  <details class="box" id="pqBox"><summary><b>Add my professor's practice questions</b> <span class="meta">kept word for word, answer keys checked</span></summary>
+    <p class="meta" style="margin-top:6px">Paste the questions (with the answer key if you have one), or upload the PDF or Word file. Study desk keeps each question exactly as written, checks every key against your slides, and flags any key that looks wrong. It never changes your professor's answer.</p>
+    <textarea id="pqText" style="min-height:140px" placeholder="1. Which cell… A) … B) … C) … D) …&#10;Answer: B"></textarea>
+    <div class="row" style="margin-top:8px"><label class="btn ghost" style="display:inline-flex;align-items:center;margin:0">Upload a file<input id="pqFile" type="file" accept=".pdf,.docx,.txt,.md" class="hidden"></label><input id="pqTitle" placeholder="Name, e.g. Quiz 2 practice set" style="flex:1"><button class="pri" id="pqGo">Add and check keys</button></div>
+  </details>
   <details class="box" id="eSavedBox"><summary><b>Saved exams</b> <span class="meta" id="eSavedCount"></span></summary><div id="eSaved" class="list"></div></details>
   <div id="eOut"></div>
   <div id="eTools" class="row hidden" style="margin-top:14px"><button class="pri" id="eCheck">Check my answers</button><button class="ghost" id="eCopy">Copy questions</button></div>
@@ -876,10 +934,21 @@ function context(s,{notes=true,only=null}={}){
   let left=budget()-out.length;
   const parts=only?s.sources.filter(x=>x.id===only).map(x=>['SOURCE',x.name,x.text]):[...usedSources(s).map(x=>['SOURCE',x.name,x.text]),...(notes?s.notes.map(n=>['STUDENT NOTE',n.title,n.body]):[])];
   if(!parts.length)out+='\n(No sources uploaded yet. Use general knowledge and say so.)\n';
+  {const hs=(only?s.sources.filter(x=>x.id===only):usedSources(s)).flatMap(x=>(x.hints||[]).map(t=>'- '+t+' ['+x.name+']'));if(hs.length){const blk='\nLECTURER EMPHASIS (said out loud in lecture; likely tested):\n'+hs.slice(0,60).join('\n')+'\n';out+=blk;left-=blk.length}}
   for(const [k,n,t] of parts){if(left<500){out+='\n[More material was left out to fit.]\n';break}const chunk=String(t||'').slice(0,left-200);out+='\n### '+k+': '+n+'\n'+chunk+(chunk.length<(t||'').length?'\n[truncated]':'')+'\n';left-=chunk.length+n.length+30}
   return out;
 }
-function sysPrompt(s,extra='',only=null){return 'You are a patient, accurate study assistant for one student. Base answers on the student\'s sources below when they cover the question, and name the source you used, e.g. (Source: Week 3 slides). If the sources do not cover something, say so and then use general knowledge. Never invent quotes, page numbers or references. Use Markdown with short headings and lists where useful.\n'+extra+'\n\n'+context(s,{only})}
+const outsideMode=()=>S.set.outside==='strict'?'strict':'mark';
+function sourceRules(){return `SOURCE RULES (always follow):
+- The student's own lecture slides and transcripts are the source of truth for their school's exams. Use the lecturer's wording, numbers and thresholds.
+- Cite where each fact comes from like [Week 3 slides, p.7] or [Lecture 5, slide 12], using the [page N] and [slide N] markers in the source text. If a source has no markers, cite just its name. Never invent page numbers, quotes or references.
+- Leave out anything a slide says is "not tested", "not assessed" or "not responsible for", and say once that you left it out.
+- If two sources disagree, follow the clearer slide and point out the disagreement.
+- Lines under LECTURER EMPHASIS were said out loud in lecture as likely exam material: give them extra weight.
+`+(outsideMode()==='strict'
+ ?`- LECTURES ONLY: use only the sources. If something is not covered, write "Not in your lectures" and suggest where to look (textbook chapter or topic to search). Do not fill it in from general knowledge.`
+ :`- OUTSIDE KNOWLEDGE: when the lectures don't cover something the student needs to understand or answer the question, add it from reliable general knowledge, keep it short, and mark every such fact with † (for example "† Outside the lecture: …"). Outside facts must never contradict the slides; if they differ, say so and follow the slides for the school exam.`)}
+function sysPrompt(s,extra='',only=null){return 'You are a patient, accurate study assistant for one student. Use Markdown with short headings and lists where useful.\n'+sourceRules()+'\n'+extra+'\n\n'+context(s,{only})}
 
 /* ---------- rendering helpers ---------- */
 function md(el,text){
@@ -1053,7 +1122,8 @@ $('#askForm').addEventListener('submit',e=>{e.preventDefault();const q=$('#askIn
   const live=document.createElement('div');live.className='msg assistant';live.innerHTML='<div class="who">Assistant</div><div class="body meta">Thinking…</div>';$('#chat').appendChild(live);
   busy($('#askBtn'),async()=>{
     try{const hist=s.chat.slice(-12).map(m=>({role:m.role,text:m.text}));
-      const r=await ai(hist,{system:sysPrompt(s),search:$('#askWeb').checked&&!IN_ART,onText:t=>md(live.querySelector('.body'),t)});
+      const lec=$('#askLec').value||null;
+      const r=await ai(hist,{system:sysPrompt(s,tutorRules($('#askMode').value),lec),search:$('#askWeb').checked&&!IN_ART,onText:t=>md(live.querySelector('.body'),t)});
       s.chat.push({role:'assistant',text:r.text,links:r.links});save();renderChat();
     }catch(err){live.querySelector('.body').textContent='⚠ '+err.message;throw err}
   });
@@ -1061,6 +1131,86 @@ $('#askForm').addEventListener('submit',e=>{e.preventDefault();const q=$('#askIn
 $('#askIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();$('#askForm').requestSubmit()}});
 $('#askClear').addEventListener('click',()=>{sub().chat=[];save();renderChat()});
 
+
+
+/* ---------- Anki deck check & filtered deck ---------- */
+const stripHtml=t=>{const d=document.createElement('div');d.innerHTML=String(t||'');return d.textContent.trim()};
+function renderAnkiTools(){const s=sub();$('#akLec').innerHTML=s.sources.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')||'<option value="">Upload a lecture first</option>';
+  if(!$('#fdTopics').value){const c=s.course||{};$('#fdTopics').value=[c.examDate?'Exam on '+c.examDate:'',c.details||''].filter(Boolean).join('. ').slice(0,400)}
+  if(!$('#fdDecks').value&&s.id!=='none')$('#fdDecks').value=deckName()}
+$('#akLoad').addEventListener('click',e=>busy(e.target,async()=>{const d=await anki('deckNames');$('#akDeck').innerHTML=d.sort().map(n=>`<option>${esc(n)}</option>`).join('');const want=deckName();if(d.includes(want))$('#akDeck').value=want;toast(d.length+' decks loaded')}));
+let akPlan=null;
+$('#akCheck').addEventListener('click',e=>busy(e.target,async()=>{const s=sub(),deck=$('#akDeck').value,lec=$('#akLec').value;if(!deck)throw new Error('Load your decks and pick one');if(!lec)throw new Error('Pick a lecture');
+  const ids=await anki('findNotes',{query:'deck:"'+deck.replace(/"/g,'\\"')+'"'});if(!ids.length)throw new Error('That deck has no cards');
+  const info=await anki('notesInfo',{notes:ids.slice(0,400)});
+  const cards=info.map(n=>{const f=Object.entries(n.fields||{}).sort((a,b)=>a[1].order-b[1].order);return{id:n.noteId,model:n.modelName,f1:f[0]?f[0][0]:'',f2:f[1]?f[1][0]:'',front:stripHtml(f[0]&&f[0][1].value).slice(0,400),back:stripHtml(f[1]&&f[1][1].value).slice(0,400)}});
+  const j=await aiJSON(`Compare my Anki cards with this lecture (the source of truth for my school exam). Only look at cards about this lecture's topics; ignore unrelated cards.
+1. "fixes": cards with a typo, a wrong or outdated fact, or wording that contradicts the slides. Give the corrected text for the field that needs it ("front" or "back"), keeping the card's style (including cloze {{c1::…}} syntax). Cite the slide.
+2. "uncovered": slides or pages with testable content that no card covers, each with "high_yield": true/false.
+3. "new_cards": up to 15 important missing cards as Front/Back with citations on the back.
+Format: {"fixes":[{"id":123,"field":"front|back","new":"…","why":"… [L5 p.7]"}],"uncovered":[{"where":"p.7","what":"…","high_yield":true}],"new_cards":[{"front":"…","back":"…"}]}
+
+MY CARDS:
+${JSON.stringify(cards.map(c=>({id:c.id,front:c.front,back:c.back})))}`,{system:sysPrompt(s,'',lec)});
+  const byId=Object.fromEntries(cards.map(c=>[c.id,c]));
+  akPlan={deck,fixes:(j.fixes||[]).filter(f=>byId[f.id]&&f.new).map(f=>({...f,card:byId[f.id]})),news:(j.new_cards||[]).filter(c=>c&&c.front)};
+  const out=$('#akOut');out.innerHTML=`<h3>Suggested fixes (${akPlan.fixes.length})</h3><div class="fx"></div><h3>Slides with no card</h3><ul class="un"></ul><h3>New cards to add (${akPlan.news.length})</h3><div class="nw"></div><div class="row" style="margin-top:10px"><button class="pri" id="akApply">Apply the ticked changes in Anki</button></div>`;
+  akPlan.fixes.forEach((f,i)=>{const d=document.createElement('label');d.className='change';d.style.display='block';d.innerHTML=`<input type="checkbox" data-fx="${i}" checked style="width:auto"> <span class="meta"></span><div><del></del></div><div><ins></ins></div><div class="meta why"></div>`;d.querySelector('.meta').textContent='Card '+(f.field==='front'?'front':'back');d.querySelector('del').textContent=f.field==='front'?f.card.front:f.card.back;d.querySelector('ins').textContent=f.new;d.querySelector('.why').textContent=f.why||'';out.querySelector('.fx').appendChild(d)});
+  if(!akPlan.fixes.length)out.querySelector('.fx').innerHTML='<p class="meta">No mistakes found in the matching cards.</p>';
+  (j.uncovered||[]).forEach(u=>{const li=document.createElement('li');li.textContent=(u.where?u.where+': ':'')+u.what+(u.high_yield?' (high yield)':'');out.querySelector('.un').appendChild(li)});
+  if(!(j.uncovered||[]).length)out.querySelector('.un').innerHTML='<li>Every slide with testable content has a card.</li>';
+  akPlan.news.forEach((c,i)=>{const d=document.createElement('label');d.className='change';d.style.display='block';d.innerHTML=`<input type="checkbox" data-nw="${i}" checked style="width:auto"> <b></b><div class="meta"></div>`;d.querySelector('b').textContent=c.front;d.querySelector('.meta').textContent=c.back;out.querySelector('.nw').appendChild(d)});
+  $('#akApply').onclick=ev=>busy(ev.target,async()=>{let nf=0,nn=0;
+    for(const cb of $$('#akOut [data-fx]')){if(!cb.checked)continue;const f=akPlan.fixes[+cb.dataset.fx];const fld=f.field==='front'?f.card.f1:f.card.f2;if(!fld)continue;await anki('updateNoteFields',{note:{id:f.id,fields:{[fld]:f.new.replace(/\n/g,'<br>')}}});await anki('addTags',{notes:[f.id],tags:'edited'});nf++}
+    const add=$$('#akOut [data-nw]').filter(cb=>cb.checked).map(cb=>akPlan.news[+cb.dataset.nw]);
+    if(add.length){const r=await anki('addNotes',{notes:add.map(c=>({deckName:akPlan.deck,modelName:'Basic',fields:{Front:c.front.replace(/\n/g,'<br>'),Back:c.back.replace(/\n/g,'<br>')},tags:['new','study-desk'],options:{allowDuplicate:false,duplicateScope:'deck'}}))});nn=(r||[]).filter(Boolean).length}
+    toast(`Done: ${nf} card${nf===1?'':'s'} fixed, ${nn} added in Anki.`);$('#akApply').disabled=true},'Updating Anki…');
+},'Checking…'));
+let fdQuery='';
+$('#fdGo').addEventListener('click',e=>busy(e.target,async()=>{const s=sub();const topics=$('#fdTopics').value.trim();if(!topics)throw new Error('Say what the exam covers');
+  let tags=[];if(!IN_ART){try{tags=(await anki('getTags'))||[]}catch(err){}}
+  const j=await aiJSON(`Write an Anki search for a filtered deck covering only this exam: "${topics}". Decks to search: "${$('#fdDecks').value.trim()||'all decks'}".
+${tags.length?'These tags exist in my collection (use the real ones, with wildcards like tag:*Complement* where useful): '+tags.slice(0,600).join(' '):'I could not read my tags, so search by deck and by key words in the cards (for example "front:*complement*" or plain words).'}
+Rules: use Anki search syntax (deck:"…", tag:…, OR, parentheses, -tag:… to exclude). Keep it under 400 characters. Also give a second, wider search for "is:suspended" cards in the same scope, in case some are suspended.
+Format: {"search":"…","suspended_search":"…","explain":"one or two sentences on what it includes","limit":200}`,{system:sysPrompt(s)});
+  fdQuery=j.search||'';const out=$('#fdOut');
+  out.innerHTML=`<label style="margin-top:10px">Search</label><textarea class="q1" style="min-height:70px"></textarea><p class="meta ex"></p><div class="row"><button class="mini" id="fdCopy">Copy search</button><button class="mini fileOnly" id="fdBrowse">Show these cards in Anki</button><button class="mini fileOnly" id="fdSusp">Find suspended ones</button></div>
+  <ol style="margin-top:10px"><li>In Anki on your Mac: <b>Tools › Create Filtered Deck</b>.</li><li>Paste the search into <b>Search</b>. Set <b>Limit</b> to ${+j.limit||200} or more, and <b>Order</b> to "Random" for mixed practice.</li><li>Tick <b>Reschedule cards based on my answers</b> so your reviews still count.</li><li>Press <b>Build</b>. After the exam, delete the filtered deck: the cards go back to their own decks.</li></ol>
+  <p class="meta">Suspended cards never show up in a filtered deck. "Find suspended ones" opens them in Anki's browser; select them and press Ctrl+J (Cmd+J on Mac) to unsuspend.</p>`;
+  out.querySelector('.q1').value=fdQuery;out.querySelector('.ex').textContent=j.explain||'';
+  out.querySelector('.q1').addEventListener('input',ev=>fdQuery=ev.target.value);
+  $('#fdCopy').onclick=()=>copy(fdQuery);
+  $('#fdBrowse').onclick=ev=>busy(ev.target,()=>anki('guiBrowse',{query:fdQuery}));
+  $('#fdSusp').onclick=ev=>busy(ev.target,()=>anki('guiBrowse',{query:'('+(j.suspended_search||fdQuery).replace(/is:suspended/g,'')+') is:suspended'}));
+  engineUI()},'Writing…'));
+/* ---------- tutor modes ---------- */
+const TUTOR={
+ check:['You explain a topic in your own words. The tutor marks what is right, what is off, and the one missing high-yield piece, then asks a harder follow-up.',`TUTOR MODE: CHECK MY EXPLANATION. The student explains a concept in their own words. Reply with: ✅ what is right; ⚠️ what is off or incomplete, with a precise correction and slide citation; ➕ the one high-yield piece that is missing. Then ask ONE harder follow-up question that tests the corrected idea. Keep it short.`],
+ quiz:['One exam-style question at a time. After each answer you get why every option is right or wrong, and a score with a pattern note every 5 questions.',`TUTOR MODE: QUIZ ME. Ask ONE exam-style question at a time that matches this course's exam format (if multiple choice: a short clinical or applied case when possible, 4 or 5 options, one best answer). Start easier and build up. Then STOP and wait for the answer. After the answer: say correct or not, why the right answer is right, one line on why each other option is wrong, the slide citation, and a one-sentence takeaway. Every 5 questions, give the score and a short pattern note (for example "you keep mixing up type II and type III"). Prioritise what the lecturer emphasised.`],
+ socratic:['For mechanisms and pathways. The tutor asks leading questions and you build the chain step by step.',`TUTOR MODE: STEP BY STEP (Socratic). For mechanisms, pathways and processes, ask ONE leading question at a time so the student builds the chain themselves. Only fill in a step after two stuck attempts. Finish with a one-paragraph summary of the full chain with citations.`],
+ rapid:['A fast pre-exam blitz of one-line questions and look-alike drills. Only misses get explained.',`TUTOR MODE: RAPID REVIEW. Fire short one-line questions (definitions, "X → ?", look-alike pairs, numbers to know), 3 at a time, numbered. Wait for the answers. Mark them quickly and explain only the misses in one or two lines each. Use compare tables for look-alikes when helpful.`],
+ first:['For something you have not studied yet: big picture, mechanism, clinical link and how it is tested, then 2 check questions.',`TUTOR MODE: FAST FIRST LOOK. For material the student has not seen yet, walk through it quickly: Big picture (2–3 sentences) → mechanism → clinical or dental relevance → how it is usually tested. Then ask 2 check questions and wait for the answers.`],
+ teach:['You teach the topic as if to a classmate. The tutor plays the confused classmate, then gives you a feedback card and 2 exam questions.',`TUTOR MODE: TEACH-BACK. The student teaches the topic as if to a classmate; you play that classmate. Mostly listen. Ask 1 or 2 realistic questions along the way (a confused "wait, why does…?" and one curveball that probes a gap). When the student says they are done (or after their main explanation), give a feedback card:
+🎯 Accuracy: anything wrong or oversimplified (with citation)
+🧩 Gaps: high-yield points they skipped
+🗣️ Clarity: where a listener would get lost, and a tighter way to say it
+📌 Best line: the framing worth keeping
+Then ask 2 exam-style questions on the weakest parts.`]};
+function tutorRules(m){return TUTOR[m]?TUTOR[m][1]+'\nIn this mode keep a silent running list of what the student gets wrong. One question or step at a time; never answer your own questions.':''}
+function renderAskTools(){const s=sub();const L=$('#askLec');const cur=L.value;L.innerHTML='<option value="">All my material</option>'+s.sources.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');L.value=s.sources.some(x=>x.id===cur)?cur:'';const m=$('#askMode').value;$('#askModeHelp').textContent=TUTOR[m]?TUTOR[m][0]:'Ask anything. Answers cite your slides.';$('#askStart').classList.toggle('hidden',!TUTOR[m])}
+$('#askMode').addEventListener('change',()=>{sub().tutorFrom=sub().chat.length;save();renderAskTools()});
+$('#askStart').addEventListener('click',()=>{const m=$('#askMode').value,L=$('#askLec');const lec=L.value?L.options[L.selectedIndex].text:'my lectures';const s=sub();s.tutorFrom=s.chat.length;
+  $('#askIn').value={check:`I'll explain a topic from ${lec}. Ask me which one, then check my explanation.`,quiz:`Quiz me on ${lec}, one question at a time.`,socratic:`Walk me step by step through a mechanism from ${lec}. Ask me which one first.`,rapid:`Rapid review of ${lec}.`,first:`Give me a fast first look at ${lec}.`,teach:`I want to teach you a topic from ${lec}. Ask me which one, then let me teach.`}[m]||'';$('#askForm').requestSubmit()});
+$('#askRecap').addEventListener('click',e=>busy(e.target,async()=>{const s=sub();const part=s.chat.slice(s.tutorFrom||0);if(part.filter(m=>m.role==='user').length<2)throw new Error('Answer a few questions first');
+  const j=await aiJSON(`Here is a tutoring session. Summarise it for the student: topics covered, score if there were questions, the top 3 weak spots, and the specific facts they missed (each as a question with the correct answer and slide citation). Suggest 1 or 2 next steps inside a study app (for example "Objective check on Lecture 5", "Whiteboard lesson on complement", "Make cards on…").
+Format: {"covered":["…"],"score":"e.g. 7/10 or empty","weak":["…","…","…"],"missed":[{"q":"…","correct":"…","topic":"…"}],"next":["…"]}
+
+SESSION:
+${part.map(m=>(m.role==='user'?'STUDENT: ':'TUTOR: ')+m.text).join('\n\n').slice(-30000)}`,{system:sysPrompt(s)});
+  const txt=`### Session recap\n${j.score?'**Score:** '+j.score+'\n\n':''}**Covered:** ${(j.covered||[]).join(', ')}\n\n**Top weak spots**\n${(j.weak||[]).map((w,i)=>(i+1)+'. '+w).join('\n')}\n\n${(j.missed||[]).length?'**What you missed**\n'+j.missed.map(m=>'- '+m.q+' → '+m.correct).join('\n')+'\n\n':''}**Next:** ${(j.next||[]).join(' · ')}`;
+  s.chat.push({role:'assistant',text:txt,recap:j});s.tutorFrom=s.chat.length;save();renderChat();
+  (j.weak||[]).forEach(w=>logResult(s,String(w).slice(0,40),.3));
+  const ms=(j.missed||[]).filter(m=>m&&m.q);if(ms.length){const d=document.createElement('div');d.className='row';d.style.margin='8px 0';d.innerHTML=`<button class="pri mini">Add ${ms.length} miss${ms.length===1?'':'es'} to Mistakes</button>`;d.firstChild.onclick=()=>{ms.forEach(m=>addMistake(s,{q:m.q,correct:m.correct,topic:m.topic||'',from:'Tutor session'}));save();d.innerHTML='<span class="meta">Added to Mistakes.</span>'};$('#chat').appendChild(d);d.scrollIntoView({block:'nearest'})}},'Summarising…'));
 /* ---------- sources ---------- */
 async function b64(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(f)})}
 async function readFile(f){
@@ -1094,7 +1244,7 @@ async function addFiles(files){
   const s=sub();const st=$('#upStatus');let ok=0;const errs=[];
   for(const [i,f] of [...files].entries()){
     st.textContent=`Reading ${i+1} of ${files.length}: ${f.name}…`;
-    try{const text=await readFile(f);const fo=$('#upFolder').value;s.sources.push({id:uid(),name:f.name,text,added:today(),folder:fo==='auto'?autoFolder(f.name,f.type):fo});ok++;save();renderSources()}catch(e){errs.push(e.message)}
+    try{const text=await readFile(f);const fo=$('#upFolder').value;const path=f.webkitRelativePath||'';s.sources.push({id:uid(),name:f.name,path,text,added:today(),folder:fo==='auto'?autoFolder(path||f.name,f.type):fo});ok++;save();renderSources()}catch(e){errs.push(e.message)}
   }
   st.textContent=`Added ${ok} of ${files.length} file${files.length>1?'s':''}.`+(errs.length?' Problems: '+errs.join(' · '):'');
   renderSubjects();
@@ -1106,6 +1256,7 @@ drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over
 drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
 drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');if(e.dataTransfer.files.length)addFiles([...e.dataTransfer.files])});
 $('#fileIn').addEventListener('change',e=>{if(e.target.files.length)addFiles([...e.target.files]);e.target.value=''});
+$('#dirIn').addEventListener('change',e=>{const fs=[...e.target.files].filter(f=>!/(^|\/)\./.test(f.webkitRelativePath||f.name)&&/\.(pdf|docx|pptx|txt|md|srt|vtt|csv|html?)$|^audio\//i.test(f.name+'')||(f.type||'').startsWith('audio/'));e.target.value='';if(!fs.length){toast('No readable files in that folder');return}addFiles(fs)});
 $('#pasteAdd').addEventListener('click',()=>{const t=$('#pasteText').value.trim();if(!t){toast('Paste some text first');return}const s=sub();s.sources.push({id:uid(),name:$('#pasteTitle').value.trim()||'Pasted text '+(s.sources.length+1),text:t,added:today(),folder:$('#pasteFolder').value});$('#pasteText').value='';$('#pasteTitle').value='';save();renderSources();renderSubjects();toast('Source added')});
 const FOLDERS=[['transcripts','Lecture transcripts'],['lectures','Lecture slides & PDFs'],['readings','Readings & textbook'],['notebooklm','From NotebookLM'],['other','My notes & other']];
 function autoFolder(name,type=''){name=String(name).toLowerCase();if(/transcript|\.vtt$|\.srt$|^video:|recording|lecture audio/.test(name)||type.startsWith('audio/'))return 'transcripts';if(/notebooklm/.test(name))return 'notebooklm';if(/\.(pdf|pptx?)$/.test(name)||/slide|lecture|week/.test(name))return 'lectures';if(/\.docx$|chapter|reading|paper/.test(name))return 'readings';return 'other'}
@@ -1113,8 +1264,8 @@ function folderOf(x){return x.folder||autoFolder(x.name)}
 function usedSources(s){const u=s.use||{};return s.sources.filter(x=>u[folderOf(x)]!==false)}
 const USE_VIEWS=['ask','board','notes','cards','exam','essay','pod','check','meet'];
 function renderUseBar(){const bar=$('#useBar');const show=USE_VIEWS.includes(S.view);bar.classList.toggle('hidden',!show);if(!show)return;const s=sub(),u=s.use||{};
-  bar.innerHTML='<span class="meta">Use material from:</span>'+FOLDERS.map(([k,n])=>{const c=s.sources.filter(x=>folderOf(x)===k).length;return `<label class="row" style="margin:0 8px 0 0;color:var(--ink);font-size:14px;gap:6px"><input type="checkbox" data-use="${k}" style="width:auto" ${u[k]!==false?'checked':''} ${c?'':'disabled'}>${n} <span class="meta">(${c})</span></label>`}).join('')}
-$('#useBar').addEventListener('change',e=>{const k=e.target.dataset.use;if(!k)return;const s=sub();s.use=s.use||{};s.use[k]=e.target.checked;save()});
+  bar.innerHTML='<label class="row" style="margin:0 14px 0 0;color:var(--ink);font-size:14px;gap:6px">Outside knowledge <select id="outsideSel" style="width:auto;min-height:32px;padding:0 6px;font-size:14px"><option value="mark">Fill gaps, marked †</option><option value="strict">Lectures only</option></select></label><span class="meta">Use material from:</span>'+FOLDERS.map(([k,n])=>{const c=s.sources.filter(x=>folderOf(x)===k).length;return `<label class="row" style="margin:0 8px 0 0;color:var(--ink);font-size:14px;gap:6px"><input type="checkbox" data-use="${k}" style="width:auto" ${u[k]!==false?'checked':''} ${c?'':'disabled'}>${n} <span class="meta">(${c})</span></label>`}).join('');$('#outsideSel').value=outsideMode()}
+$('#useBar').addEventListener('change',e=>{if(e.target.id==='outsideSel'){S.set.outside=e.target.value;save();toast(e.target.value==='strict'?'Answers will use your lectures only':'Answers may add outside facts, marked with †');return}const k=e.target.dataset.use;if(!k)return;const s=sub();s.use=s.use||{};s.use[k]=e.target.checked;save()});
 function fillFolderSelects(){const o=FOLDERS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');$('#upFolder').innerHTML='<option value="auto">Sort automatically</option>'+o;$('#pasteFolder').innerHTML=o;$('#pasteFolder').value='other'}
 fillFolderSelects();
 $('#nlmAdd').addEventListener('click',()=>{const t=$('#nlmText').value.trim();if(!t){toast('Paste the NotebookLM text first');return}const s=sub();s.sources.push({id:uid(),name:$('#nlmTitle').value.trim()||'NotebookLM note '+today(),text:t,added:today(),folder:'notebooklm'});$('#nlmText').value='';$('#nlmTitle').value='';save();renderSources();renderSubjects();toast('Added to From NotebookLM')});
@@ -1123,21 +1274,63 @@ function renderCourse(){const c=sub().course||{};$('#cuFormat').value=c.format||
 function renderSources(){renderCourse();
   const s=sub();const tot=s.sources.reduce((a,x)=>a+x.text.length,0);
   $('#srcCount').textContent=s.sources.length?`(${s.sources.length}, about ${Math.round(tot/6).toLocaleString()} words${tot>budget()?' — more than the AI can read at once, so later ones are cut':''})`:'';
-  const item=x=>`<div class="item"><div><b>${esc(x.name)}</b><div class="meta">${Math.round(x.text.length/6).toLocaleString()} words · added ${esc(x.added)}</div></div><div class="row"><select class="mini" data-move="${x.id}" aria-label="Move to folder" style="width:auto;min-height:34px;padding:0 6px;font-size:13px">${FOLDERS.map(([k,n])=>`<option value="${k}" ${folderOf(x)===k?'selected':''}>${n}</option>`).join('')}</select><label class="row" style="margin:0;font-size:13px;color:var(--ink);gap:4px"><input type="checkbox" data-studied="${x.id}" ${x.studied?'checked':''}> studied</label><button class="mini pri" data-pack="${x.id}">Study pack</button><button class="mini" data-view="${x.id}">View</button><button class="mini ghost" data-del="${x.id}">Delete</button></div><pre class="hidden" id="pv-${x.id}" style="white-space:pre-wrap;max-height:300px;overflow:auto;width:100%;font-size:14px;background:var(--soft);padding:10px;margin:0"></pre></div>`;
+  const item=x=>`<div class="item"><div><b>${esc(x.name)}</b><div class="meta">${Math.round(x.text.length/6).toLocaleString()} words · added ${esc(x.added)}</div></div><div class="row"><select class="mini" data-move="${x.id}" aria-label="Move to folder" style="width:auto;min-height:34px;padding:0 6px;font-size:13px">${FOLDERS.map(([k,n])=>`<option value="${k}" ${folderOf(x)===k?'selected':''}>${n}</option>`).join('')}</select><label class="row" style="margin:0;font-size:13px;color:var(--ink);gap:4px"><input type="checkbox" data-studied="${x.id}" ${x.studied?'checked':''}> studied</label><button class="mini pri" data-pack="${x.id}">Study pack</button><button class="mini" data-oc="${x.id}">Objective check</button>${folderOf(x)==='transcripts'?`<button class="mini" data-hints="${x.id}">Exam hints${(x.hints||[]).length?' ('+x.hints.length+')':''}</button>`:''}<button class="mini" data-view="${x.id}">View</button><button class="mini ghost" data-del="${x.id}">Delete</button></div><pre class="hidden" id="pv-${x.id}" style="white-space:pre-wrap;max-height:300px;overflow:auto;width:100%;font-size:14px;background:var(--soft);padding:10px;margin:0"></pre></div>`;
   $('#srcList').innerHTML=FOLDERS.map(([k,n])=>{const xs=s.sources.filter(x=>folderOf(x)===k);return `<details class="box" ${xs.length?'open':''}><summary><b>${n}</b> <span class="meta">${xs.length} file${xs.length===1?'':'s'}</span></summary>${xs.length?xs.map(item).join(''):'<p class="meta">Empty.</p>'}</details>`}).join('');
 }
 $('#srcList').addEventListener('change',e=>{if(e.target.dataset.studied){const x=sub().sources.find(z=>z.id===e.target.dataset.studied);if(x){x.studied=e.target.checked;save();if(S.planner)buildPlan()}return}const id=e.target.dataset.move;if(!id)return;const x=sub().sources.find(z=>z.id===id);if(x){x.folder=e.target.value;save();renderSources();toast('Moved')}});
 $('#srcList').addEventListener('click',e=>{const s=sub();const v=e.target.dataset.view,d=e.target.dataset.del;if(e.target.dataset.pack){busy(e.target,()=>studyPack(e.target.dataset.pack),'Making…');return}
+  if(e.target.dataset.oc){busy(e.target,async()=>{const set=await makeObjectiveCheck(s,e.target.dataset.oc);goView('exam');loadExam(set)},'Writing…');return}
+  if(e.target.dataset.hints){busy(e.target,async()=>{const x=s.sources.find(z=>z.id===e.target.dataset.hints);const n=await findHints(s,x);renderSources();showHints(x);toast(n?n+' exam hints found':'No clear exam hints in this transcript')},'Listening…');return}
   if(v){const p=$('#pv-'+v);if(p.classList.toggle('hidden'))return;p.textContent=s.sources.find(x=>x.id===v).text.slice(0,20000)}
   if(d){s.sources=s.sources.filter(x=>x.id!==d);save();renderSources();renderSubjects()}});
 
+
+/* ---------- objective check, exam hints, prepare my week ---------- */
+async function makeObjectiveCheck(s,srcId,{keep=true}={}){
+  const x=s.sources.find(z=>z.id===srcId);if(!x)throw new Error('Lecture not found');
+  const set=await makeExam(s,{n:20,type:'gentle',only:srcId,keep:false,title:'Objective check: '+x.name.replace(/\.[a-z0-9]+$/i,''),
+    extra:` This is an OBJECTIVE CHECK right after the student read this one lecture. Find the learning objectives (copy them word for word from the objectives slide; if there is none, take the main points the lecture clearly wants students to know). Write 2 or 3 multiple-choice questions per objective, plus 1 or 2 for anything listed under LECTURER EMPHASIS, maximum 20 in total. Skip anything the lecture says is not tested. Put the objective in "topic" (shortened to 4 words) and cite the slide or page in "explain".`});
+  set.oc=srcId;set.questions.forEach(q=>q.sid=s.id);
+  if(keep){s.exams=s.exams||[];s.exams.unshift(set);if(s.exams.length>25)s.exams.pop();x.ocDone=todayStr();save()}
+  return set;
+}
+async function findHints(s,x){
+  const arr=await aiJSON(`Read this lecture transcript and list every moment the lecturer signals exam relevance: phrases like "this will be on the exam", "make sure you know", "this is important", "I always ask about", "high yield", repeated emphasis, or "you don't need to know this" (mark those as NOT TESTED). For each, write the point itself as one short standalone fact, in the lecturer's words where possible, with the timestamp if there is one. Format: [{"point":"…","time":"mm:ss or empty","not_tested":false}]`,{system:sysPrompt(s,'',x.id)});
+  const list=(Array.isArray(arr)?arr:[]).filter(a=>a&&a.point);
+  x.hints=list.map(a=>(a.not_tested?'NOT TESTED: ':'')+String(a.point).trim()+(a.time?' ('+a.time+')':''));save();return list.length;
+}
+function showHints(x){const p=$('#pv-'+x.id);if(!p)return;p.classList.remove('hidden');p.textContent=(x.hints||[]).length?'What the lecturer said will be tested:\n\n'+x.hints.map(t=>'• '+t).join('\n'):'No exam hints found yet.'}
+const nameKey=n=>String(n||'').toLowerCase().replace(/\.[a-z0-9]+$/,'').replace(/transcript|slides?|lecture|recording|notes?|pdf|pptx?/g,' ').replace(/[^a-z0-9]+/g,' ').trim();
+function numsOf(n){return (String(n).match(/\d+/g)||[]).join(' ')}
+function pairTranscript(s,slide){const tr=s.sources.filter(z=>folderOf(z)==='transcripts'&&z.id!==slide.id);if(!tr.length)return null;
+  const a=nameKey(slide.path||slide.name),an=numsOf(slide.name);let best=null,bs=0;
+  tr.forEach(t=>{const b=nameKey(t.path||t.name);const wa=new Set(a.split(' ')),wb=b.split(' ');let sc=wb.filter(w=>w.length>2&&wa.has(w)).length;if(an&&numsOf(t.name)===an)sc+=2;if(sc>bs){bs=sc;best=t}});return bs>=2?best:null}
+function renderWeek(){const s=sub();const xs=s.sources.filter(x=>folderOf(x)!=='transcripts'&&folderOf(x)!=='other'&&!x.studied&&!x.weekReady);
+  $('#weekList').innerHTML=xs.length?xs.map((x,i)=>{const t=pairTranscript(s,x);return `<label class="row" style="margin:4px 0;color:var(--ink);gap:8px;align-items:flex-start"><input type="checkbox" data-wk="${x.id}" style="width:auto;margin-top:5px" ${i<4?'checked':''}><span>${esc(x.name)}<br><span class="meta">${t?'Transcript: '+esc(t.name):'No matching transcript'}</span></span></label>`}).join(''):'<p class="meta">All your lectures are prepared or studied. Upload new ones to prepare next week.</p>';$('#weekGo').disabled=!xs.length}
+$('#weekBox').addEventListener('toggle',()=>{if($('#weekBox').open)renderWeek()});
+$('#weekGo').addEventListener('click',e=>busy(e.target,async()=>{const s=sub();const ids=$$('#weekList [data-wk]').filter(c=>c.checked).map(c=>c.dataset.wk);if(!ids.length)throw new Error('Tick at least one lecture');
+  let k=0;for(const id of ids){const x=s.sources.find(z=>z.id===id);k++;const pr=m=>$('#weekProg').textContent=`${k} of ${ids.length}: ${x.name} · ${m}`;
+    try{const t=pairTranscript(s,x);if(t){x.transcript=t.id;if(!(t.hints||[]).length){pr('finding exam hints');await findHints(s,t)}x.hints=[...(t.hints||[])]}
+      pr('writing the objective check');await makeObjectiveCheck(s,id);
+      pr('making 10 cards');const before=s.cards.length;await makeCards(s,{n:10,only:id});
+      x.weekReady=todayStr();save()}catch(err){toast(x.name+': '+err.message)}}
+  $('#weekProg').textContent='Done. Your Planner now has: read, objective check, then cards.';if(S.planner)buildPlan();renderSources();renderWeek()},'Preparing…'));
 /* ---------- notes ---------- */
 $('#nGen').addEventListener('click',e=>busy(e.target,async()=>{
   const s=sub();const style=$('#nStyle').value,focus=$('#nFocus').value.trim();const C=style==='compact';
-  const r=await ai(C?`Make COMPACT RECALL NOTES${focus?' on: '+focus:''} from my sources, following these rules exactly:
+  const G=style==='guide';
+  const r=await ai(G?`Make an EXAM REVIEW GUIDE${focus?' for: '+focus:''} from my lectures, in lecture order (never regrouped by topic). For each lecture, a section titled "S##: Lecture title" with:
+1. **Objectives**: the learning objectives copied word for word (or the main aims if none are listed).
+2. **Key terms**: 8 to 15 terms, each with a one-line plain-English meaning in the lecturer's framing; expand abbreviations; add "Don't confuse" pairs.
+3. **Big picture**: 2 or 3 sentences on what the lecture is really about, then "Explain it simply" lines for the 1 to 3 hardest mechanisms (same idea, plainer words, no new facts).
+4. **Main content** as bullets in the lecturer's wording, each ending with its citation like [L5 p.7]. Each bullet must make sense on its own (name the thing, never "this cell").
+5. **Compare** tables (Markdown) for every set of look-alikes (cell types, hypersensitivity types, drugs, conditions…), placed right after the bullets they summarise, with citations in the cells. Choose columns that fit the subject, for example mechanism / key features / example / how to tell apart.
+6. **Gap checks**: testable points a student could still miss after reading the bullets, especially members of lists and tables.
+7. **Objectives map**: a table of each objective → where this guide covers it.
+Before writing, double-check every increased/decreased, activates/inhibits, type numbers, CD markers, names and numbers against the slides. End the whole guide with "Where the sources disagree" if any slides conflict.`:C?`Make COMPACT RECALL NOTES${focus?' on: '+focus:''} from my sources, following these rules exactly:
 ${compactRules()}
 Cite the source name in brackets after each section heading.`:`Make study notes in this style: ${style}.${focus?' Focus on: '+focus+'.':''} Cover the main ideas, definitions, examples and anything likely to be examined. Cite the source name for each section.`,{system:sysPrompt(s)});
-  s.notes.unshift({id:uid(),title:(C?'Compact notes':style)+(focus?' — '+focus:''),body:r.text,added:today()});save();renderNotes();toast('Notes saved');
+  s.notes.unshift({id:uid(),title:(G?'Review guide':C?'Compact notes':style)+(focus?' — '+focus:''),body:r.text,added:today()});save();renderNotes();toast('Notes saved');
 }));
 $('#nSave').addEventListener('click',()=>{const b=$('#nBody').value.trim();if(!b){toast('Write something first');return}const s=sub();s.notes.unshift({id:uid(),title:$('#nTitle').value.trim()||'My note',body:b,added:today()});$('#nBody').value='';$('#nTitle').value='';save();renderNotes()});
 function renderNotes(){
@@ -1267,7 +1460,7 @@ $('#eSaved').addEventListener('click',e=>{const s=sub(),o=e.target.dataset.open,
 function renderExam(){
   $('#eResult').innerHTML='';const box=$('#eOut');exam.forEach(q=>{if(!q.checked)delete q.conf});delete $('#eCheck').dataset.warned;
   const G=exam.gentle;
-  box.innerHTML=(G?`<div class="box"><b>Take your time.</b> For each question, write what you think the answer is, as you would in an essay exam. Then reveal the options and pick the one that matches. Cross out the ones you know are wrong. Mistakes here are practice, not a grade.</div>`:'')+exam.map((q,i)=>`<div class="q" data-i="${i}"><b>${i+1}. </b><span class="qt"></span>${q.course?` <span class="meta">· ${esc(q.course)}</span>`:''}${q.topic?` <span class="meta">· ${esc(q.topic)}</span>`:''}${q.mid?' <span class="meta">· from your mistakes</span>':''}${G&&q.type==='mcq'?`<input class="think" placeholder="My answer, in my own words" style="margin-top:8px"><button type="button" class="mini reveal" style="margin-top:6px">Show the options</button>`:''}${q.type==='mcq'&&Array.isArray(q.options)?`<div class="opts${G?' hidden':''}">`+q.options.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"><span class="ot" data-j="${j}"></span></label>`).join('')+'</div>':`<textarea placeholder="Your answer" style="margin-top:8px;min-height:${q.type==='essay'?160:80}px"></textarea>`}<div class="conf" role="group" aria-label="How sure are you?">How sure are you? <button type="button" data-c="1">1 Guessing</button><button type="button" data-c="2">2 Unsure</button><button type="button" data-c="3">3 Sure</button></div><div class="fb"></div></div>`).join('');
+  box.innerHTML=(G?`<div class="box"><b>Take your time.</b> For each question, write what you think the answer is, as you would in an essay exam. Then reveal the options and pick the one that matches. Cross out the ones you know are wrong. Mistakes here are practice, not a grade.</div>`:'')+exam.map((q,i)=>`<div class="q" data-i="${i}"><b>${q.prof&&q.num?esc(q.num):i+1}. </b><span class="qt"></span>${q.prof?` <span class="meta">· professor${q.key_check==='looks wrong'?' · <b style="color:var(--acc)">key flagged</b>':q.keyed===false?' · not keyed':''}</span>`:''}${q.course?` <span class="meta">· ${esc(q.course)}</span>`:''}${q.topic?` <span class="meta">· ${esc(q.topic)}</span>`:''}${q.mid?' <span class="meta">· from your mistakes</span>':''}${G&&q.type==='mcq'?`<input class="think" placeholder="My answer, in my own words" style="margin-top:8px"><button type="button" class="mini reveal" style="margin-top:6px">Show the options</button>`:''}${q.type==='mcq'&&Array.isArray(q.options)?`<div class="opts${G?' hidden':''}">`+q.options.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"><span class="ot" data-j="${j}"></span></label>`).join('')+'</div>':`<textarea placeholder="Your answer" style="margin-top:8px;min-height:${q.type==='essay'?160:80}px"></textarea>`}<div class="conf" role="group" aria-label="How sure are you?">How sure are you? <button type="button" data-c="1">1 Guessing</button><button type="button" data-c="2">2 Unsure</button><button type="button" data-c="3">3 Sure</button></div><div class="fb"></div></div>`).join('');
   $$('#eOut .q').forEach(el=>{const q=exam[+el.dataset.i];el.querySelectorAll('.conf button').forEach(b=>{b.classList.toggle('on',q.conf===+b.dataset.c);b.setAttribute('aria-pressed',q.conf===+b.dataset.c);b.onclick=()=>{q.conf=+b.dataset.c;el.querySelectorAll('.conf button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})}})});
   $$('#eOut .q').forEach(el=>{const q=exam[+el.dataset.i];el.querySelector('.qt').textContent=q.q;el.querySelectorAll('.ot').forEach(s=>s.textContent=q.options[+s.dataset.j])});
   $('#eTools').classList.toggle('hidden',!exam.length);
@@ -1282,9 +1475,9 @@ $('#eCheck').addEventListener('click',e=>busy(e.target,async()=>{
   const confNote=(q,ok)=>q.conf===3&&!ok?'<div class="meta"><span class="sureTag">You were sure</span> This is a top-priority fix. It is now at the top of your Mistakes.</div>':q.conf===1&&ok?'<div class="meta">Right, but a guess. Read the explanation so next time you know why.</div>':'';
   const tally=(q,ok)=>{if(!q.conf||q.checked)return;cal.rated++;if(q.conf===3)ok?cal.sureR++:cal.sureW++;if(q.conf===1&&ok)cal.guessR++};
   $$('#eOut .q').forEach(el=>{const i=+el.dataset.i,q=exam[i],fb=el.querySelector('.fb');
-    if(q.type==='mcq'&&Array.isArray(q.options)){mcq++;const sel=el.querySelector('input:checked');const pick=sel?q.options[+sel.value]:null;const ok=!!pick&&pick.trim().toLowerCase()===String(q.answer).trim().toLowerCase();if(ok)right++;
-      tally(q,ok);if(!q.checked){const qs=subOf(q);logResult(qs,q.topic,ok?1:0);mistakeResult(qs,q,ok,q.conf);if(!ok&&!q.mid)addMistake(qs,{q:q.q,yours:pick||'(no answer)',correct:q.answer,explain:q.explain||'',topic:q.topic||'',from:exam.mixed?'Mixed quiz':'Practice exam',conf:q.conf||0})}
-      fb.innerHTML=`<span class="${ok?'right':'wrong'}">${ok?'Correct':'Not quite'}</span> — answer: <span class="a"></span><div class="meta e"></div>`;fb.querySelector('.a').textContent=q.answer;fb.querySelector('.e').textContent=q.explain||'';fb.insertAdjacentHTML('beforeend',confNote(q,ok));
+    if(q.type==='mcq'&&Array.isArray(q.options)){mcq++;const sel=el.querySelector('input:checked');const pick=sel?q.options[+sel.value]:null;const same=(a,b)=>!!a&&!!b&&String(a).trim().toLowerCase()===String(b).trim().toLowerCase();const ok=same(pick,q.answer)||(q.key_check==='looks wrong'&&same(pick,q.slides_answer));if(ok)right++;
+      tally(q,ok);if(!q.checked){const qs=subOf(q);logResult(qs,q.topic,ok?1:0);mistakeResult(qs,q,ok,q.conf);if(!ok&&!q.mid)addMistake(qs,{q:q.q,yours:pick||'(no answer)',correct:q.key_check==='looks wrong'&&q.slides_answer?q.slides_answer+' (your slides; the professor\'s key says '+q.answer+')':q.answer,explain:q.explain||'',topic:q.topic||'',from:exam.mixed?'Mixed quiz':'Practice exam',conf:q.conf||0})}
+      fb.innerHTML=`<span class="${ok?'right':'wrong'}">${ok?'Correct':'Not quite'}</span> — answer: <span class="a"></span><div class="meta e"></div>`;fb.querySelector('.a').textContent=q.answer;fb.querySelector('.e').textContent=q.explain||'';if(q.prof&&q.key_check&&q.key_check!=='agrees'){const kn=document.createElement('div');kn.className='warn';kn.style.marginTop='6px';kn.textContent=(q.key_check==='looks wrong'?'Answer-key check: the key may be wrong. ':'Not keyed by your professor: answer worked out from your slides. ')+(q.key_note||'');fb.appendChild(kn)}fb.insertAdjacentHTML('beforeend',confNote(q,ok));
       el.querySelector('.opts')&&el.querySelector('.opts').classList.remove('hidden');
       if(Array.isArray(q.why_wrong)){const ul=document.createElement('ul');ul.className='meta';q.why_wrong.forEach((w,j)=>{const li=document.createElement('li');li.textContent=(q.options[j]?q.options[j]+': ':'')+w;ul.appendChild(li)});fb.appendChild(ul)}}
     else{const a=el.querySelector('textarea').value.trim();written.push({i,q:q.q,model:q.answer,student:a||'(blank)'})}});
@@ -1294,7 +1487,7 @@ $('#eCheck').addEventListener('click',e=>busy(e.target,async()=>{
   if(written.length){
     const arr=await aiJSON('Mark these answers like a fair examiner. For each give a score out of 5, what was good, what was missing, and one tip. Format: [{"i":number,"score":number,"feedback":"text"}]\n\n'+JSON.stringify(written),{system:sysPrompt(s)});
     (Array.isArray(arr)?arr:[]).forEach(r=>{const q=exam[+r.i];const el=$(`#eOut .q[data-i="${+r.i}"] .fb`);if(!el||!q)return;const sc=Math.max(0,Math.min(5,+r.score||0));
-      el.innerHTML=`<b>${sc}/5</b> <span class="f"></span><div class="meta m"></div>`;el.querySelector('.f').textContent=r.feedback||'';el.querySelector('.m').textContent='Model answer: '+(q.answer||'');el.insertAdjacentHTML('beforeend',confNote(q,sc>=3));
+      el.innerHTML=`<b>${sc}/5</b> <span class="f"></span><div class="meta m"></div>`;el.querySelector('.f').textContent=r.feedback||'';el.querySelector('.m').textContent=(q.prof&&q.keyed!==false?'Professor\'s answer: ':'Model answer: ')+(q.answer||'');if(q.prof&&q.key_note&&q.key_check!=='agrees'){const kn=document.createElement('div');kn.className='warn';kn.style.marginTop='6px';kn.textContent=q.key_note;el.appendChild(kn)}el.insertAdjacentHTML('beforeend',confNote(q,sc>=3));
       if(!q.checked){const qs=subOf(q);logResult(qs,q.topic,sc/5);mistakeResult(qs,q,sc>=4,q.conf);if(sc<3&&!q.mid)addMistake(qs,{conf:q.conf||0,q:q.q,yours:(written.find(w=>w.i===+r.i)||{}).student||'',correct:q.answer,explain:r.feedback||'',topic:q.topic||'',from:'Long answer'})}});
   }
   exam.forEach(q=>q.checked=true);save();renderSavedExams();
@@ -1709,6 +1902,27 @@ Format: {"title":"...","board":"<svg ...>...</svg>","story":"..."}`,{system:sysP
   s.notes.unshift({id:uid(),title:'Concept map: '+(j.title||focus||s.name),body:'## The story that links it\n\n'+(j.story||''),svg:j.board||'',added:today()});save();renderNotes();
   const first=$('#noteList details');if(first)first.open=true;toast('Concept map saved to notes');
 },'Mapping…'));
+
+/* ---------- professor questions ---------- */
+$('#pqFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{$('#pqText').value=await readFile(f);if(!$('#pqTitle').value)$('#pqTitle').value=f.name.replace(/\.[a-z0-9]+$/i,'');toast('File read. Check it, then press Add and check keys.')}catch(err){toast(err.message)}});
+$('#pqGo').addEventListener('click',e=>busy(e.target,async()=>{const s=sub();const raw=$('#pqText').value.trim();if(raw.length<20)throw new Error('Paste or upload the questions first');
+  const arr=await aiJSON(`Below are my professor's practice questions. Parse EVERY question exactly as written: copy the stem and the options WORD FOR WORD (do not reword, reorder or fix them). If a question has no options (fill-in or "name the structure"), keep the stem and set "type":"short".
+Then check each answer key against my lecture sources:
+- "answer": the professor's key exactly as given (for mcq, the exact option text). If there is no key, work out the answer from the slides and set "keyed":false.
+- "key_check": "agrees", "looks wrong" or "not keyed".
+- "key_note": when it looks wrong, explain why with the slide citation and say which option the slides support; otherwise a short reason with the citation.
+- "slides_answer": when the key looks wrong, the exact option text the slides support; otherwise empty.
+- "explain": why the answer is right, with the slide citation. "why_wrong": one line per option.
+Format: [{"num":"question number as printed","type":"mcq"|"short","q":"…","options":["…"],"answer":"…","keyed":true,"key_check":"agrees","key_note":"…","slides_answer":"","explain":"…","why_wrong":["…"],"topic":"1-4 words"}]
+
+PROFESSOR QUESTIONS:
+${raw.slice(0,60000)}`,{system:sysPrompt(s)});
+  const qs=(Array.isArray(arr)?arr:[]).filter(q=>q&&q.q).map(q=>({...q,type:q.type==='mcq'&&Array.isArray(q.options)&&q.options.length?'mcq':'short',sid:s.id,prof:true}));
+  if(!qs.length)throw new Error('No questions found. Check the text and try again.');
+  const set={id:uid(),title:($('#pqTitle').value.trim()||'Professor questions')+' · '+today(),date:today(),prof:true,questions:qs};
+  s.exams=s.exams||[];s.exams.unshift(set);save();$('#pqText').value='';$('#pqTitle').value='';$('#pqBox').open=false;
+  const bad=qs.filter(q=>q.key_check==='looks wrong').length,nk=qs.filter(q=>q.keyed===false).length;
+  loadExam(set);toast(`${qs.length} questions added.`+(bad?` ${bad} key${bad===1?'':'s'} look${bad===1?'s':''} wrong; see the notes.`:'')+(nk?` ${nk} had no key.`:''))},'Reading questions…'));
 /* ---------- focus timer & calm minute ---------- */
 let tEnd=0,tInt=null,tBreak=false;
 function tTick(){const left=Math.max(0,tEnd-Date.now());const m=Math.floor(left/60000),s=Math.floor(left/1000)%60;$('#tBtn').textContent=(tBreak?'Break ':'Focus ')+m+':'+String(s).padStart(2,'0');
@@ -1747,6 +1961,7 @@ function renderToday(){
   if(f.mk)steps.push(['mk',5,`Fix ${Math.min(3,f.mk)} mistake${f.mk===1?'':'s'}`,'New questions on ideas you got wrong before.','Practise mistakes']);
   if(f.due||f.nw)steps.push(['cards',10,`Review ${f.due?f.due+' due':''}${f.due&&f.nw?' + ':''}${f.nw?f.nw+' new':''} card${f.due+f.nw===1?'':'s'}`,'Answer in your head before you flip. Be honest with Again, Hard, Good or Easy.','Start cards']);
   else if(f.s.sources.length)steps.push(['pack',10,'Make cards from a lecture','Use Study pack on the Sources tab to turn a lecture into cards and questions.','Open Sources']);
+  {const oc=f.s.sources.find(x=>x.studied&&!x.ocDone&&folderOf(x)!=='transcripts');if(oc&&steps.length<4)steps.push(['oc',7,'Objective check: '+oc.name.replace(/\.[a-z0-9]+$/i,''),'You read this lecture. Now check each learning objective before making cards.','Start check']);$('#tdPlan').dataset.oc=oc?oc.id:''}
   const ed=essayDue(f.s);if(ed.length)steps.push(['essay',8,'Essay re-attempt (quick recall)','Plan this from memory, then compare: "'+ed[0].q.slice(0,70)+(ed[0].q.length>70?'…':'')+'"','Start essay']);
   const md=mapDue(f.s);if(md.length&&steps.length<4)steps.push(['map',8,'Map from memory: '+md[0].topic,'Rebuild the concept map with your notes closed, then compare.','Start map']);
   if(f.weak)steps.push(['weak',7,`Weak spot: ${f.weak[0]}`,'A short whiteboard lesson, then 5 gentle questions.','Teach me this']);
@@ -1767,6 +1982,7 @@ $('#tdPlan').addEventListener('click',e=>{const k=e.target.dataset.step;if(!k)re
   if(k==='weak'){goView('board');$('#bIn').value=weak;$('#bMode').value='exam';$('#bSteps').value='4'}
   if(k==='exam'){goView('exam');$('#eType').value='gentle';$('#eN').value='5'}
   if(k==='essay'){goView('essay');const e=essayDue(sub())[0];if(e){$('#esMode').value='quick';$('#esQ').value=e.q;startEssay(e.q,e.topic,e.id)}}
+  if(k==='oc'){const id=$('#tdPlan').dataset.oc;goView('exam');busy(e.target,async()=>{const set=await makeObjectiveCheck(sub(),id);loadExam(set)},'Writing…');return}
   if(k==='map'){goView('map');const m=mapDue(sub())[0];if(m){$('#mpTopic').value=m.topic;$('#mpIn').focus()}}
   if(k==='recall'){goView('notes');$('#nTitle').value='What I remember · '+today();$('#nBody').focus()}});
 $('#tdSess').addEventListener('click',sessionAction);$('#tdOpenPlan').addEventListener('click',()=>goView('plan'));
@@ -1864,7 +2080,7 @@ function srcMins(x){return Math.max(15,Math.round((x.text.length/6)/120+10))}
 function workload(s){
   const dl=daysTo(examDate(s));const horizon=dl!=null&&dl>0?dl:30;
   const items=[];
-  s.sources.filter(x=>!x.studied&&srcMins(x)-(x.doneMins||0)>=5).forEach(x=>items.push({kind:'source',ref:x.id,label:'Study "'+x.name.replace(/\.[a-z0-9]+$/i,'')+'" (make a study pack, read the notes, answer the questions)',mins:srcMins(x)-(x.doneMins||0)}));
+  s.sources.filter(x=>!x.studied&&srcMins(x)-(x.doneMins||0)>=5).forEach(x=>items.push({kind:'source',ref:x.id,label:'Read "'+x.name.replace(/\.[a-z0-9]+$/i,'')+'" (review guide or study pack), then its objective check, then its cards',mins:srcMins(x)-(x.doneMins||0)}));
   weakTopics(s,8).filter(t=>t[1]<.7).forEach(t=>items.push({kind:'weak',ref:t[0],label:'Weak topic: '+t[0]+' (whiteboard lesson + 5 questions)',mins:15}));
   essays(s).filter(e=>e.next&&e.next<=addDays(Math.min(horizon,14))).forEach(e=>items.push({kind:'essay',ref:e.id,label:'Essay re-attempt: '+e.q.slice(0,60)+(e.q.length>60?'…':''),mins:20,after:Math.max(0,daysTo(e.next)||0)}));
   if(s.sources.length)for(let w=0;w<Math.min(Math.ceil(horizon/7),4);w++)items.push({kind:'essay',label:'New essay question (full practice)',mins:30,after:w*7+1});
@@ -2164,8 +2380,26 @@ $('#nStyle').addEventListener('change',compactUI);
 $('#nCompactRules').addEventListener('input',()=>{S.set.compactRules=$('#nCompactRules').value;save()});
 $('#nCompactReset').addEventListener('click',()=>{S.set.compactRules='';compactUI();save()});
 compactUI();
+
+/* ---------- colour themes ---------- */
+const THEMES={teal:null,
+ sage:{deep:'#4f6b57',acc:'#c0784a',soft:'#f3f0e8',bg:'#fbf9f4'},
+ berry:{deep:'#6a2c4f',acc:'#e0457b',soft:'#f9eef3',bg:'#fffafc'},
+ ocean:{deep:'#17466e',acc:'#f2994a',soft:'#eef4fa',bg:'#fbfdff'},
+ minimal:{deep:'#2b2f33',acc:'#3d7be0',soft:'#f2f3f5',bg:'#ffffff'}};
+function shade(hex,k){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return '#'+[f(r),f(g),f(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
+function applyTheme(){const st=document.documentElement.style;const t=S.set.theme||'teal';const T=t==='custom'?{deep:S.set.thMain||'#0e4a55',acc:S.set.thAcc||'#e8553b'}:THEMES[t];
+  ['--deep','--deep2','--pri','--acc','--acc2','--soft','--bg'].forEach(v=>st.removeProperty(v));
+  if(T){st.setProperty('--pri',`light-dark(${T.deep},${shade(T.deep,.25)})`);st.setProperty('--deep',`light-dark(${T.deep},${shade(T.deep,-.45)})`);st.setProperty('--deep2',`light-dark(${shade(T.deep,-.18)},${shade(T.deep,-.6)})`);st.setProperty('--acc',`light-dark(${T.acc},${shade(T.acc,.2)})`);st.setProperty('--acc2',`light-dark(${shade(T.acc,.85)},${shade(T.acc,-.7)})`);if(T.soft)st.setProperty('--soft',`light-dark(${T.soft},#16242a)`);if(T.bg)st.setProperty('--bg',`light-dark(${T.bg},#0f1719)`)}
+  const m=S.set.mode||'';if(m)document.documentElement.setAttribute('data-theme',m);else document.documentElement.removeAttribute('data-theme');
+  const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=T?T.deep:'#0e4a55'}
+function renderLook(){$('#thPreset').value=S.set.theme||'teal';$('#thMode').value=S.set.mode||'';$('#thMain').value=S.set.thMain||'#0e4a55';$('#thAcc').value=S.set.thAcc||'#e8553b';$('#thCustom').classList.toggle('hidden',$('#thPreset').value!=='custom')}
+$('#thPreset').addEventListener('change',e=>{S.set.theme=e.target.value;save();applyTheme();renderLook()});
+$('#thMode').addEventListener('change',e=>{S.set.mode=e.target.value;save();applyTheme()});
+$('#thMain').addEventListener('input',e=>{S.set.thMain=e.target.value;save();applyTheme()});
+$('#thAcc').addEventListener('input',e=>{S.set.thAcc=e.target.value;save();applyTheme()});
 /* ---------- boot ---------- */
-function renderView(){const v=S.view;if(v==='setup')renderSetup();if(v==='today'){ensurePlan();renderToday()}if(v==='plan'){ensurePlan();renderPlan()}if(v==='progress')renderProgress();if(v==='mistakes')renderMistakes();if(v==='exam')renderSavedExams();if(v==='essay')renderEssayBank();if(v==='map')renderMapBank();if(v==='pod')renderPods();if(v==='learn')renderLearn();if(v==='ask')renderChat();if(v==='sources')renderSources();if(v==='notes')renderNotes();if(v==='cards')renderCards();if(v==='occl')renderOccl();if(v==='cards')ankiUI()}
+function renderView(){const v=S.view;if(v==='setup'){renderSetup();renderLook()}if(v==='today'){ensurePlan();renderToday()}if(v==='plan'){ensurePlan();renderPlan()}if(v==='progress')renderProgress();if(v==='mistakes')renderMistakes();if(v==='exam')renderSavedExams();if(v==='essay')renderEssayBank();if(v==='map')renderMapBank();if(v==='pod')renderPods();if(v==='learn')renderLearn();if(v==='ask'){renderChat();renderAskTools()}if(v==='sources')renderSources();if(v==='notes')renderNotes();if(v==='cards')renderCards();if(v==='occl')renderOccl();if(v==='cards'){ankiUI();renderAnkiTools()}}
 const GLOBAL_VIEWS=['today','plan','setup','learn','help'];
 const noCourseView=()=>!S.subjects.length&&!GLOBAL_VIEWS.includes(S.view);
 function renderAll(){sub();renderTabs();renderUseBar();renderSubjects();
@@ -2180,7 +2414,7 @@ function renderAll(){sub();renderTabs();renderUseBar();renderSubjects();
   if(!S.starterCleared){const n=S.subjects.length;S.subjects=S.subjects.filter(x=>!unused(x));S.starterCleared=true;if(S.subjects.length!==n)S.cur=S.subjects[0]?S.subjects[0].id:null;save()}
   if(!S.subjects.length&&!hasKey()&&!IN_ART)S.view='setup';
   if(IN_ART||hasKey())S.view='today';
-  renderAll();initCaps();
+  applyTheme();renderAll();initCaps();
 })();
 }
 </script>
